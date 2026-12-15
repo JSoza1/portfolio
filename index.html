@@ -20,14 +20,33 @@
   <meta name="twitter:image" content="https://jsoza1.github.io/portfolio/assets/vista-previa.jpg">
   <meta name="twitter:image:alt" content="Portfolio de Jonathan Soza, desarrollador Full Stack, sobre un fondo oscuro con luces neón.">
   <title>Jonathan Soza | Desarrollador Full Stack</title>
+  <link rel="canonical" href="https://jsoza1.github.io/portfolio/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23040612'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='%23f6f7ff'%3EJS%3Ctspan fill='%237f76ff'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jonathan Soza",
+    "jobTitle": "Desarrollador Full Stack",
+    "url": "https://jsoza1.github.io/portfolio/",
+    "sameAs": [
+      "https://www.linkedin.com/in/jonathan-soza/",
+      "https://github.com/JSoza1"
+    ]
+  }
+  </script>
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
   <main>
     <!-- Presentación principal y navegación -->
     <section class="hero" aria-labelledby="hero-title">
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <video class="hero__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
         <source src="assets/hero.mp4" type="video/mp4">
       </video>
       <div class="hero__shade" aria-hidden="true"></div>
@@ -49,7 +68,7 @@
         <h1 id="hero-title">Desarrollador<br><span>Full Stack</span><span class="period">.</span></h1>
         <p class="hero__description">Desarrollo soluciones digitales, combinando tecnología, creatividad y buenas prácticas para transformar ideas en experiencias reales.</p>
         <div class="hero__actions">
-          <a class="button button--primary" href="assets/SozaCV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>CV</span></a>
+          <a class="button button--primary" href="assets/SozaCV.pdf" download aria-label="Descargar CV en PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>CV</span></a>
           <a class="button button--secondary" href="https://www.linkedin.com/in/jonathan-soza/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="linkedin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 5v.01M11 19v-6a4 4 0 0 1 8 0v6"/></svg></a>
           <a class="button button--secondary" href="https://github.com/JSoza1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.5 7A3.4 3.4 0 0 0 9 18.1V22"/></svg></a>
         </div>
@@ -71,12 +90,12 @@
           <h2>Mis <span>proyectos.</span></h2>
           <p class="section__intro">Una selección de sitios, herramientas y automatizaciones.</p>
           <div class="projects__grid">
-            <article class="project"><img src="assets/web-restaurante.webp" alt="Vista del sitio web de restaurante" loading="lazy"><div class="project__body"><h3>Web de restaurante</h3><p>Menú digital y presencia online para un restaurante.</p><small>REACT · REDUX TOOLKIT · VITE</small><div class="project__links"><a href="https://valentinoweb.vercel.app/">Demo</a><a href="https://github.com/JSoza1/web-restaurante">Código</a></div></div></article>
-            <article class="project"><img src="assets/web-taller.webp" alt="Vista del sitio web de taller" loading="lazy"><div class="project__body"><h3>Web de taller</h3><p>Sitio de servicios y contacto para un taller mecánico.</p><small>REACT · CSS · VITE</small><div class="project__links"><a href="https://tallergustavo.vercel.app/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-taller">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
-            <article class="project"><img src="assets/web-masajista.webp" alt="Vista del sitio web de masajista" loading="lazy"><div class="project__body"><h3>Web de masajista</h3><p>Portfolio para servicios de bienestar y masajes.</p><small>REACT · CSS · VITE</small><div class="project__links"><a href="https://valeriarelax.vercel.app/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-relax">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
-            <article class="project"><img src="assets/bot.webp" alt="Imagen del proyecto Cazador de Chambas" loading="lazy"><div class="project__body"><h3>Cazador de Chambas v2</h3><p>Agente que busca ofertas, evalúa su compatibilidad con IA y ayuda a automatizar postulaciones.</p><small>TYPESCRIPT · NESTJS · PLAYWRIGHT · SQLITE</small><div class="project__links"><a href="https://github.com/JSoza1/cazador-de-chambas-v2">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
-            <article class="project"><img class="project__screenshot" src="assets/radar-capital.png" alt="Panel de Radar Capital con resumen de cartera y gráficos" loading="lazy"><div class="project__body"><h3>Radar Capital</h3><p>Aplicación para gestionar carteras de inversión y registrar operaciones de activos financieros.</p><small>HTML · CSS · JAVASCRIPT · NODE.JS</small><div class="project__links"><a href="https://jsoza1.github.io/radar-capital/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/radar-capital">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
-            <article class="project"><img class="project__screenshot" src="assets/que-comemos.png" alt="Aplicación ¿Qué comemos hoy? con ingredientes y recetas" loading="lazy"><div class="project__body"><h3>¿Qué comemos hoy?</h3><p>Organizá tus ingredientes y descubrí qué recetas podés preparar con lo que tenés.</p><small>HTML · CSS · JAVASCRIPT</small><div class="project__links"><a href="https://jsoza1.github.io/que-comemos/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/que-comemos">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img src="assets/web-restaurante.webp" alt="Vista del sitio web de restaurante" loading="lazy" decoding="async"><div class="project__body"><h3>Web de restaurante</h3><p>Menú digital y presencia online para un restaurante.</p><small>REACT · REDUX TOOLKIT · VITE</small><div class="project__links"><a href="https://valentinoweb.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Web de restaurante">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-restaurante" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Web de restaurante">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img src="assets/web-taller.webp" alt="Vista del sitio web de taller" loading="lazy" decoding="async"><div class="project__body"><h3>Web de taller</h3><p>Sitio de servicios y contacto para un taller mecánico.</p><small>REACT · CSS · VITE</small><div class="project__links"><a href="https://tallergustavo.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Web de taller">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-taller" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Web de taller">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img src="assets/web-masajista.webp" alt="Vista del sitio web de masajista" loading="lazy" decoding="async"><div class="project__body"><h3>Web de masajista</h3><p>Portfolio para servicios de bienestar y masajes.</p><small>REACT · CSS · VITE</small><div class="project__links"><a href="https://valeriarelax.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Web de masajista">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-relax" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Web de masajista">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img src="assets/bot.webp" alt="Imagen del proyecto Cazador de Chambas" loading="lazy" decoding="async"><div class="project__body"><h3>Cazador de Chambas v2</h3><p>Agente que busca ofertas, evalúa su compatibilidad con IA y ayuda a automatizar postulaciones.</p><small>TYPESCRIPT · NESTJS · PLAYWRIGHT · SQLITE</small><div class="project__links"><a href="https://github.com/JSoza1/cazador-de-chambas-v2" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Cazador de Chambas v2">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img class="project__screenshot" src="assets/radar-capital.png" alt="Panel de Radar Capital con resumen de cartera y gráficos" loading="lazy" decoding="async"><div class="project__body"><h3>Radar Capital</h3><p>Aplicación para gestionar carteras de inversión y registrar operaciones de activos financieros.</p><small>HTML · CSS · JAVASCRIPT · NODE.JS</small><div class="project__links"><a href="https://jsoza1.github.io/radar-capital/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de Radar Capital">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/radar-capital" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Radar Capital">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img class="project__screenshot" src="assets/que-comemos.png" alt="Aplicación ¿Qué comemos hoy? con ingredientes y recetas" loading="lazy" decoding="async"><div class="project__body"><h3>¿Qué comemos hoy?</h3><p>Organizá tus ingredientes y descubrí qué recetas podés preparar con lo que tenés.</p><small>HTML · CSS · JAVASCRIPT</small><div class="project__links"><a href="https://jsoza1.github.io/que-comemos/" target="_blank" rel="noopener noreferrer" aria-label="Ver demo de ¿Qué comemos hoy?">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/que-comemos" target="_blank" rel="noopener noreferrer" aria-label="Ver código de ¿Qué comemos hoy?">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
           </div>
         </section>
         <!-- Experiencia laboral -->

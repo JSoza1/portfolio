@@ -46,7 +46,13 @@ if (menuToggle && mainNav) {
   };
   menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
   mainNav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+      const focusInsideNav = mainNav.contains(document.activeElement);
+      setMenu(false);
+      if (focusInsideNav) menuToggle.focus();
+    }
+  });
   addEventListener('resize', () => { if (innerWidth > 700) setMenu(false); });
 }
 
@@ -82,11 +88,17 @@ if (techGrid) {
     'Git':'git','GitHub':'github','GitHub Actions':'githubactions','Docker':'docker','Vercel':'vercel','Dokploy':'dokploy','Supabase':'supabase','Jira':'jira','Trello':'trello',
     'n8n':'n8n','Playwright':'playwright','Claude Code':'claude','Codex':'codex','OpenCode':'opencode','Hermes':'hermes','Antigravity':'antigravity','LM Studio':'lmstudio'
   };
+  const lightLogoNames = new Set(['Next.js', 'Express', 'GitHub', 'Vercel', 'Codex']);
   // Crea una tarjeta por tecnología y usa sus iniciales si no tiene logo asignado.
+  const renderTechCard = name => {
+    const logoKey = localLogos[name];
+    const logoClasses = ['tech__logo', logoKey ? '' : 'tech__logo--fallback', name === 'Dokploy' ? 'tech__logo--white-bg' : ''].filter(Boolean).join(' ');
+    const imgClass = lightLogoNames.has(name) ? ' class="tech__logo--light"' : name === 'n8n' ? ' class="tech__logo--n8n"' : '';
+    const logoMarkup = logoKey ? `<img src="tech-logos/${logoKey}.svg?v=4" alt="" loading="lazy" decoding="async"${imgClass}>` : '';
+    return `<div class="tech" title="${name}"><span class="${logoClasses}" aria-hidden="true" data-mark="${name.slice(0, 2)}">${logoMarkup}</span><span class="tech__name">${name}</span></div>`;
+  };
   techGrid.innerHTML = techGroups.map(group => `
-    <section class="stack__group"><h3>${group.title}</h3><div class="tech-list">${group.items.map(name => `
-      <div class="tech" title="${name}"><span class="tech__logo${localLogos[name] ? '' : ' tech__logo--fallback'}${name === 'Dokploy' ? ' tech__logo--white-bg' : ''}" aria-hidden="true" data-mark="${name.slice(0, 2)}">${localLogos[name] ? `<img src="tech-logos/${localLogos[name]}.svg?v=4" alt="" loading="lazy" ${['Next.js','Express','GitHub','Vercel','Codex'].includes(name) ? 'class="tech__logo--light"' : name === 'n8n' ? 'class="tech__logo--n8n"' : ''}>` : ''}</span><span class="tech__name">${name}</span></div>
-    `).join('')}</div></section>
+    <section class="stack__group"><h3>${group.title}</h3><div class="tech-list">${group.items.map(renderTechCard).join('')}</div></section>
   `).join('');
 }
 
@@ -95,6 +107,7 @@ const journey = document.querySelector('.journey');
 const canvas = document.querySelector('.journey__canvas');
 if (journey && canvas) {
   const contexto = canvas.getContext('2d');
+  const experience = document.querySelector('#experiencia');
   const totalFotogramas = 40;
   const fotogramas = new Map();
   let fotogramaActual = 1;
@@ -106,7 +119,12 @@ if (journey && canvas) {
     const width = canvas.clientWidth, height = canvas.clientHeight;
     if (!width || !height) return;
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    const targetWidth = Math.round(width * ratio);
+    const targetHeight = Math.round(height * ratio);
+    if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
+    }
     const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
     const scaledWidth = image.width * scale, scaledHeight = image.height * scale;
     contexto.drawImage(image, (canvas.width - scaledWidth) / 2, (canvas.height - scaledHeight) / 2, scaledWidth, scaledHeight);
@@ -117,6 +135,7 @@ if (journey && canvas) {
     if (fotogramas.has(index)) { const image = fotogramas.get(index); if (image.complete && image.naturalWidth && index === fotogramaActual) dibujarFotograma(image); return; }
     const image = new Image(); fotogramas.set(index, image);
     image.onload = () => { if (index === fotogramaActual) dibujarFotograma(image); };
+    image.onerror = () => { fotogramas.delete(index); };
     image.src = `frames/${String(index).padStart(3, '0')}.jpg?v=2`;
   }
   // Calcula el progreso del scroll y lo traduce al número de fotograma.
@@ -127,7 +146,6 @@ if (journey && canvas) {
     const earlyStart = innerHeight * .55;
     const distance = Math.max(1, journey.offsetHeight - innerHeight + earlyStart);
     const position = Math.max(0, Math.min(distance, -rect.top + earlyStart));
-    const experience = document.querySelector('#experiencia');
     const experienceTop = experience ? experience.getBoundingClientRect().top - rect.top : distance;
     const start = Math.max(1, Math.min(distance - 3, experienceTop - innerHeight * .65 + earlyStart));
     const peak = Math.max(start + 1, Math.min(distance - 2, experienceTop - innerHeight * .2 + earlyStart));
