@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040612">
+  <meta name="description" content="Portfolio de Jonathan Soza, desarrollador full stack.">
+  <title>Jonathan Soza | Desarrollador Full Stack</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- Presentación principal y navegación -->
+    <section class="hero" aria-labelledby="hero-title">
+      <video class="hero__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <header class="header">
+        <a class="brand" href="#inicio" aria-label="Jonathan Soza, inicio">JS<span>.</span></a>
+        <div class="menu-panel">
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+        <nav class="header__nav" id="main-nav" aria-label="Navegación principal">
+          <a href="#stack">Stack</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        </div>
+      </header>
+
+      <div class="hero__content" id="inicio">
+        <p class="eyebrow"><span></span> HOLA, SOY JONATHAN SOZA</p>
+        <h1 id="hero-title">Desarrollador<br><span>Full Stack</span><span class="period">.</span></h1>
+        <p class="hero__description">Desarrollo soluciones digitales, combinando tecnología, creatividad y buenas prácticas para transformar ideas en experiencias reales.</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="assets/SozaCV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>CV</span></a>
+          <a class="button button--secondary" href="https://www.linkedin.com/in/jonathan-soza/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="linkedin-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9v10M6 5v.01M11 19v-6a4 4 0 0 1 8 0v6"/></svg></a>
+          <a class="button button--secondary" href="https://github.com/JSoza1" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.4 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5.1 5.1 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5.1 5.1 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.5 7A3.4 3.4 0 0 0 9 18.1V22"/></svg></a>
+        </div>
+      </div>
+
+    </section>
+    <!-- Fondo animado por scroll y contenido del portfolio -->
+    <div class="journey" id="recorrido">
+      <div class="journey__backdrop" aria-hidden="true"><canvas class="journey__canvas"></canvas><div class="journey__veil"></div></div>
+      <div class="journey__content">
+        <!-- Las tecnologías se generan desde script.js -->
+        <section class="section stack" id="stack">
+          <h2>Mi <span>stack.</span></h2>
+          <p class="section__intro">Herramientas y tecnologías con las que transformo ideas en soluciones digitales.</p>
+          <div class="stack__grid" id="tech-grid" aria-label="Tecnologías y herramientas"></div>
+        </section>
+        <!-- Proyectos seleccionados -->
+        <section class="section projects" id="proyectos">
+          <h2>Mis <span>proyectos.</span></h2>
+          <p class="section__intro">Una selección de sitios, herramientas y automatizaciones.</p>
+          <div class="projects__grid">
+            <article class="project"><img src="assets/web-restaurante.webp" alt="Vista del sitio web de restaurante" loading="lazy"><div class="project__body"><h3>Web de restaurante</h3><p>Menú digital y presencia online para un restaurante.</p><small>REACT · REDUX TOOLKIT · VITE</small><div class="project__links"><a href="https://valentinoweb.vercel.app/">Demo</a><a href="https://github.com/JSoza1/web-restaurante">Código</a></div></div></article>
+            <article class="project"><img src="assets/web-taller.webp" alt="Vista del sitio web de taller" loading="lazy"><div class="project__body"><h3>Web de taller</h3><p>Sitio de servicios y contacto para un taller mecánico.</p><small>REACT · CSS · VITE</small><div class="project__links"><a href="https://tallergustavo.vercel.app/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-taller">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img src="assets/web-masajista.webp" alt="Vista del sitio web de masajista" loading="lazy"><div class="project__body"><h3>Web de masajista</h3><p>Portfolio para servicios de bienestar y masajes.</p><small>REACT · CSS · VITE</small><div class="project__links"><a href="https://valeriarelax.vercel.app/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/web-relax">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img src="assets/bot.webp" alt="Imagen del proyecto Cazador de Chambas" loading="lazy"><div class="project__body"><h3>Cazador de Chambas v2</h3><p>Agente que busca ofertas, evalúa su compatibilidad con IA y ayuda a automatizar postulaciones.</p><small>TYPESCRIPT · NESTJS · PLAYWRIGHT · SQLITE</small><div class="project__links"><a href="https://github.com/JSoza1/cazador-de-chambas-v2">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img class="project__screenshot" src="assets/radar-capital.png" alt="Panel de Radar Capital con resumen de cartera y gráficos" loading="lazy"><div class="project__body"><h3>Radar Capital</h3><p>Aplicación para gestionar carteras de inversión y registrar operaciones de activos financieros.</p><small>HTML · CSS · JAVASCRIPT · NODE.JS</small><div class="project__links"><a href="https://jsoza1.github.io/radar-capital/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/radar-capital">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+            <article class="project"><img class="project__screenshot" src="assets/que-comemos.png" alt="Aplicación ¿Qué comemos hoy? con ingredientes y recetas" loading="lazy"><div class="project__body"><h3>¿Qué comemos hoy?</h3><p>Organizá tus ingredientes y descubrí qué recetas podés preparar con lo que tenés.</p><small>HTML · CSS · JAVASCRIPT</small><div class="project__links"><a href="https://jsoza1.github.io/que-comemos/">Demo <span class="project__arrow" aria-hidden="true">↗</span></a><a href="https://github.com/JSoza1/que-comemos">Código <span class="project__arrow" aria-hidden="true">↗</span></a></div></div></article>
+          </div>
+        </section>
+        <!-- Experiencia laboral -->
+        <section class="section experience" id="experiencia"><h2>Mi <span>experiencia.</span></h2><div class="experience__list">
+          <article class="experience__item"><div><h3>Desarrollador Full Stack</h3><p>Finvora</p></div><span>Abril 2026 · Actualidad</span></article>
+          <article class="experience__item"><div><h3>Desarrollador Freelance</h3><p>Proyectos independientes</p></div><span>Abril 2025 · Actualidad</span></article>
+          <article class="experience__item"><div><h3>Desarrollador SEO</h3><p>EasyLife Marketing</p></div><span>Enero 2025 · Abril 2025</span></article>
+          <article class="experience__item"><div><h3>Desarrollador WordPress Freelance</h3><p>Proyectos independientes</p></div><span>Enero 2024 · Enero 2025</span></article>
+        </div></section>
+        <!-- Enlaces de contacto -->
+        <section class="section contact" id="contacto"><h2>Mi <span>contacto.</span></h2><p class="section__intro">¿Tenés una idea o un proyecto? Trabajemos juntos.</p><div class="contact__actions"><a class="contact__button contact__button--primary" href="mailto:jsoza993@gmail.com"><img src="tech-logos/gmail.svg" alt=""> Email</a><a class="contact__button" href="https://www.linkedin.com/in/jonathan-soza/" target="_blank" rel="noopener noreferrer"><img src="tech-logos/linkedin.svg" alt=""> LinkedIn</a><a class="contact__button" href="https://github.com/JSoza1" target="_blank" rel="noopener noreferrer"><img class="contact__github" src="tech-logos/github.svg" alt=""> GitHub</a></div></section>
+        <footer class="site-footer">Desarrollado por <strong>Soza Jonathan</strong></footer>
+      </div>
+    </div>
+  </main>
+  <button class="back-to-top" type="button" aria-label="Volver arriba" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+</body>
+</html>

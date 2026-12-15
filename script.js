@@ -1,0 +1,150 @@
+// Al recargar, quita el # de la sección visitada y vuelve al inicio.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  // Vuelve al principio sin animación y restaura el comportamiento anterior del scroll.
+  const resetScroll = () => {
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previousBehavior;
+  };
+  resetScroll();
+  addEventListener('load', resetScroll, { once: true });
+  addEventListener('pageshow', resetScroll, { once: true });
+}
+
+// Reproduce el video del hero sin sonido en navegadores compatibles.
+const video = document.querySelector('.hero__video');
+if (video) {
+  video.muted = true;
+  video.play().catch(() => {});
+}
+
+// Muestra el botón para volver arriba después de comenzar a desplazarse.
+const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  // Oculta el botón cerca del inicio y lo muestra después de bajar 160 píxeles.
+  const updateBackToTop = () => { backToTop.hidden = window.scrollY < 160; };
+  addEventListener('scroll', updateBackToTop, { passive: true });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }));
+  updateBackToTop();
+}
+
+// Abre y cierra el menú móvil y actualiza sus atributos de accesibilidad.
+const menuToggle = document.querySelector('.menu-toggle');
+const mainNav = document.querySelector('#main-nav');
+if (menuToggle && mainNav) {
+  // Sincroniza el aspecto del menú con el estado anunciado a lectores de pantalla.
+  const setMenu = open => {
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    mainNav.classList.toggle('is-open', open);
+    menuToggle.parentElement.classList.toggle('is-open', open);
+    menuToggle.closest('.header').classList.toggle('menu-open', open);
+  };
+  menuToggle.addEventListener('click', () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true'));
+  mainNav.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 700) setMenu(false); });
+}
+
+// Categorías y nombres visibles en la sección de tecnologías.
+const techGroups = [
+  { title: 'Frontend', items: [
+    'HTML','CSS','JavaScript','TypeScript','Tailwind CSS','React','Next.js','Angular','Vite'
+  ]},
+  { title: 'Backend', items: [
+    'Node.js','Express','NestJS','Python','Java','Hibernate'
+  ]},
+  { title: 'Herramientas y despliegue', items: [
+    'Git','GitHub','GitHub Actions','Docker','Vercel','Dokploy','Supabase','Jira','Trello'
+  ]},
+  { title: 'Automatización e IA', items: [
+    'n8n','Playwright','Claude Code','Codex','OpenCode','Hermes','Antigravity','LM Studio'
+  ]},
+  { title: 'Bases de datos', items: [
+    'PostgreSQL','MySQL','MongoDB','H2','Redis','SQLite'
+  ]},
+  { title: 'Testing y APIs', items: [
+    'Jest','Vitest','Postman'
+  ]}
+];
+
+// Relaciona cada tecnología con su logo local y construye las tarjetas.
+const techGrid = document.querySelector('#tech-grid');
+if (techGrid) {
+  const localLogos = {
+    'HTML':'html5','CSS':'css3','JavaScript':'javascript','TypeScript':'typescript','Tailwind CSS':'tailwindcss','React':'react','Next.js':'nextjs','Angular':'angular','Vite':'vite',
+    'Node.js':'nodejs','Express':'express','NestJS':'nestjs','Python':'python','Java':'java','Hibernate':'hibernate',
+    'PostgreSQL':'postgresql','MySQL':'mysql','MongoDB':'mongodb','H2':'h2','Redis':'redis','SQLite':'sqlite','Jest':'jest','Vitest':'vitest','Postman':'postman',
+    'Git':'git','GitHub':'github','GitHub Actions':'githubactions','Docker':'docker','Vercel':'vercel','Dokploy':'dokploy','Supabase':'supabase','Jira':'jira','Trello':'trello',
+    'n8n':'n8n','Playwright':'playwright','Claude Code':'claude','Codex':'codex','OpenCode':'opencode','Hermes':'hermes','Antigravity':'antigravity','LM Studio':'lmstudio'
+  };
+  // Crea una tarjeta por tecnología y usa sus iniciales si no tiene logo asignado.
+  techGrid.innerHTML = techGroups.map(group => `
+    <section class="stack__group"><h3>${group.title}</h3><div class="tech-list">${group.items.map(name => `
+      <div class="tech" title="${name}"><span class="tech__logo${localLogos[name] ? '' : ' tech__logo--fallback'}${name === 'Dokploy' ? ' tech__logo--white-bg' : ''}" aria-hidden="true" data-mark="${name.slice(0, 2)}">${localLogos[name] ? `<img src="tech-logos/${localLogos[name]}.svg?v=4" alt="" loading="lazy" ${['Next.js','Express','GitHub','Vercel','Codex'].includes(name) ? 'class="tech__logo--light"' : name === 'n8n' ? 'class="tech__logo--n8n"' : ''}>` : ''}</span><span class="tech__name">${name}</span></div>
+    `).join('')}</div></section>
+  `).join('');
+}
+
+// Sincroniza los fotogramas del fondo con la posición del scroll.
+const journey = document.querySelector('.journey');
+const canvas = document.querySelector('.journey__canvas');
+if (journey && canvas) {
+  const contexto = canvas.getContext('2d');
+  const totalFotogramas = 40;
+  const fotogramas = new Map();
+  let fotogramaActual = 1;
+  let actualizacionPendiente = false;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Dibuja la imagen centrada y la ajusta para cubrir el fondo sin deformarla.
+  function dibujarFotograma(image) {
+    const width = canvas.clientWidth, height = canvas.clientHeight;
+    if (!width || !height) return;
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
+    const scale = Math.max(canvas.width / image.width, canvas.height / image.height);
+    const scaledWidth = image.width * scale, scaledHeight = image.height * scale;
+    contexto.drawImage(image, (canvas.width - scaledWidth) / 2, (canvas.height - scaledHeight) / 2, scaledWidth, scaledHeight);
+  }
+  // Carga cada imagen una sola vez y la reutiliza al volver hacia arriba.
+  // Solo dibuja la imagen si sigue correspondiendo a la posición actual.
+  function cargarFotograma(index) {
+    if (fotogramas.has(index)) { const image = fotogramas.get(index); if (image.complete && image.naturalWidth && index === fotogramaActual) dibujarFotograma(image); return; }
+    const image = new Image(); fotogramas.set(index, image);
+    image.onload = () => { if (index === fotogramaActual) dibujarFotograma(image); };
+    image.src = `frames/${String(index).padStart(3, '0')}.jpg?v=2`;
+  }
+  // Calcula el progreso del scroll y lo traduce al número de fotograma.
+  // La posición de experiencia determina cuándo comienza y termina la explosión.
+  function update() {
+    actualizacionPendiente = false;
+    const rect = journey.getBoundingClientRect();
+    const earlyStart = innerHeight * .55;
+    const distance = Math.max(1, journey.offsetHeight - innerHeight + earlyStart);
+    const position = Math.max(0, Math.min(distance, -rect.top + earlyStart));
+    const experience = document.querySelector('#experiencia');
+    const experienceTop = experience ? experience.getBoundingClientRect().top - rect.top : distance;
+    const start = Math.max(1, Math.min(distance - 3, experienceTop - innerHeight * .65 + earlyStart));
+    const peak = Math.max(start + 1, Math.min(distance - 2, experienceTop - innerHeight * .2 + earlyStart));
+    const end = Math.max(peak + 1, Math.min(distance, experienceTop + (experience?.offsetHeight || 0) * .8 - innerHeight * .25 + earlyStart));
+    // La explosión termina durante la experiencia; luego se mantiene el último fotograma.
+    const progress = position < start ? .62 * position / start
+      : position < peak ? .62 + .13 * (position - start) / (peak - start)
+      : position < end ? .75 + .25 * (position - peak) / (end - peak) : 1;
+    fotogramaActual = reducedMotion.matches ? 1 : Math.min(totalFotogramas, 1 + Math.round(progress * (totalFotogramas - 1)));
+    cargarFotograma(fotogramaActual);
+    // Adelanta la carga de los fotogramas cercanos para suavizar el recorrido.
+    if (!reducedMotion.matches) for (let offset = 1; offset <= 2; offset++) { if (fotogramaActual + offset <= totalFotogramas) cargarFotograma(fotogramaActual + offset); if (fotogramaActual - offset >= 1) cargarFotograma(fotogramaActual - offset); }
+  }
+  // Agrupa los eventos de scroll y redimensionado en una actualización por cuadro.
+  function programarActualizacion() { if (!actualizacionPendiente) { actualizacionPendiente = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', programarActualizacion, { passive: true });
+  addEventListener('resize', programarActualizacion);
+  reducedMotion.addEventListener('change', programarActualizacion);
+  update();
+}
