@@ -50,7 +50,7 @@ h1 > span:first-child { color: #c1baff; }
 .section__intro { max-width: 540px; color: #c3c5d3; line-height: 1.7; }
 .stack { padding-top: clamp(35px,4vw,60px); }
 .stack .section__intro { max-width: 100%; }
-#stack, #proyectos { scroll-margin-top: -25px; }
+#stack, #proyectos, #experiencia { scroll-margin-top: -25px; }
 #contacto { scroll-margin-top: -10px; }
 
 /* Tecnologías */
@@ -129,7 +129,7 @@ h1 > span:first-child { color: #c1baff; }
   .section { width: 88%; padding: 38px 0; }
   .section h2 { font-size: clamp(34px,9vw,42px); }
   .stack { padding-top: 30px; }
-  #stack, #proyectos { scroll-margin-top: -15px; }
+  #stack, #proyectos, #experiencia { scroll-margin-top: -15px; }
   .stack__grid { grid-template-columns: 1fr; gap: 10px; margin-top: 32px; }
   .stack__group { padding: 18px; }
   .stack__group h3 { font-size: 16px; }
