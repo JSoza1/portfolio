@@ -64,8 +64,13 @@ h1 > span:first-child { color: #c1baff; }
 .section__intro { max-width: 540px; color: #c3c5d3; line-height: 1.7; }
 .stack { padding-top: clamp(35px,4vw,60px); }
 .stack .section__intro { max-width: 100%; }
-#stack, #proyectos, #experiencia { scroll-margin-top: -25px; }
+#sobre-mi, #stack, #proyectos, #experiencia { scroll-margin-top: -25px; }
 #contacto { scroll-margin-top: -10px; }
+
+/* Presentación */
+.about__content { padding: 24px 28px; border: 1px solid var(--border-subtle); border-radius: 10px; background: var(--surface); color: #c3c5d3; font-size: 16px; line-height: 1.8; }
+.about__content p { margin: 0; }
+.about__content p + p { margin-top: 16px; }
 
 /* Tecnologías */
 .stack__grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 16px; margin-top: 55px; }
@@ -143,7 +148,8 @@ h1 > span:first-child { color: #c1baff; }
   .section { width: 88%; padding: 38px 0; }
   .section h2 { font-size: clamp(34px,9vw,42px); }
   .stack { padding-top: 30px; }
-  #stack, #proyectos, #experiencia { scroll-margin-top: -15px; }
+  #sobre-mi, #stack, #proyectos, #experiencia { scroll-margin-top: -15px; }
+  .about__content { padding: 20px; font-size: 15px; }
   .stack__grid { grid-template-columns: 1fr; gap: 10px; margin-top: 32px; }
   .stack__group { padding: 18px; }
   .stack__group h3 { font-size: 16px; }

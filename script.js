@@ -62,19 +62,25 @@ const techGroups = [
     'HTML','CSS','JavaScript','TypeScript','Tailwind CSS','React','Next.js','Angular','Vite'
   ]},
   { title: 'Backend', items: [
-    'Node.js','Express','NestJS','Python','Java','Hibernate'
+    'Node.js','Express','NestJS','Python','FastAPI','Pydantic','Java','Hibernate','Maven'
   ]},
-  { title: 'Herramientas y despliegue', items: [
-    'Git','GitHub','GitHub Actions','Docker','Vercel','Dokploy','Supabase','Jira','Trello'
+  { title: 'Herramientas', items: [
+    'Git','GitHub','IntelliJ IDEA','VS Code','Jira','Trello'
   ]},
-  { title: 'Automatización e IA', items: [
-    'n8n','Playwright','Claude Code','Codex','OpenCode','Hermes','Antigravity','LM Studio'
+  { title: 'Despliegue e infraestructura', items: [
+    'GitHub Actions','Docker','Vercel','Dokploy','Cloudflare','Supabase'
+  ]},
+  { title: 'Inteligencia artificial', items: [
+    'LangChain','Claude Code','Codex','OpenCode','Hermes','Antigravity','LM Studio'
+  ]},
+  { title: 'Automatización y scripting', items: [
+    'n8n','Playwright','Selenium','R','Bash','Batch','PowerShell'
   ]},
   { title: 'Bases de datos', items: [
     'PostgreSQL','MySQL','MongoDB','H2','Redis','SQLite'
   ]},
   { title: 'Testing y APIs', items: [
-    'Jest','Vitest','Postman'
+    'Jest','Vitest','pytest','Postman','Swagger UI','Meta API'
   ]}
 ];
 
@@ -83,12 +89,12 @@ const techGrid = document.querySelector('#tech-grid');
 if (techGrid) {
   const localLogos = {
     'HTML':'html5','CSS':'css3','JavaScript':'javascript','TypeScript':'typescript','Tailwind CSS':'tailwindcss','React':'react','Next.js':'nextjs','Angular':'angular','Vite':'vite',
-    'Node.js':'nodejs','Express':'express','NestJS':'nestjs','Python':'python','Java':'java','Hibernate':'hibernate',
-    'PostgreSQL':'postgresql','MySQL':'mysql','MongoDB':'mongodb','H2':'h2','Redis':'redis','SQLite':'sqlite','Jest':'jest','Vitest':'vitest','Postman':'postman',
-    'Git':'git','GitHub':'github','GitHub Actions':'githubactions','Docker':'docker','Vercel':'vercel','Dokploy':'dokploy','Supabase':'supabase','Jira':'jira','Trello':'trello',
-    'n8n':'n8n','Playwright':'playwright','Claude Code':'claude','Codex':'codex','OpenCode':'opencode','Hermes':'hermes','Antigravity':'antigravity','LM Studio':'lmstudio'
+    'Node.js':'nodejs','Express':'express','NestJS':'nestjs','Python':'python','FastAPI':'fastapi','Pydantic':'pydantic','Java':'java','Hibernate':'hibernate','Maven':'maven',
+    'PostgreSQL':'postgresql','MySQL':'mysql','MongoDB':'mongodb','H2':'h2','Redis':'redis','SQLite':'sqlite','Jest':'jest','Vitest':'vitest','pytest':'pytest','Postman':'postman','Swagger UI':'swagger','Meta API':'meta',
+    'Git':'git','GitHub':'github','GitHub Actions':'githubactions','Docker':'docker','Vercel':'vercel','Dokploy':'dokploy','Cloudflare':'cloudflare','Supabase':'supabase','IntelliJ IDEA':'intellij','VS Code':'vscode','Jira':'jira','Trello':'trello',
+    'n8n':'n8n','Playwright':'playwright','Selenium':'selenium','LangChain':'langchain','Claude Code':'claude','Codex':'codex','OpenCode':'opencode','Hermes':'hermes','Antigravity':'antigravity','LM Studio':'lmstudio','R':'r','Bash':'bash','Batch':'batch','PowerShell':'powershell'
   };
-  const lightLogoNames = new Set(['Next.js', 'Express', 'GitHub', 'Vercel', 'Codex']);
+  const lightLogoNames = new Set(['Next.js', 'Express', 'GitHub', 'Vercel', 'Codex', 'Pydantic', 'LangChain', 'Meta API', 'Batch']);
   // Crea una tarjeta por tecnología y usa sus iniciales si no tiene logo asignado.
   const renderTechCard = name => {
     const logoKey = localLogos[name];
@@ -151,7 +157,8 @@ if (journey && canvas) {
     const peak = Math.max(start + 1, Math.min(distance - 2, experienceTop - innerHeight * .2 + earlyStart));
     const end = Math.max(peak + 1, Math.min(distance, experienceTop + (experience?.offsetHeight || 0) * .8 - innerHeight * .25 + earlyStart));
     // La explosión termina durante la experiencia; luego se mantiene el último fotograma.
-    const progress = position < start ? .62 * position / start
+    // Adelanta el movimiento durante las primeras secciones sin cambiar el momento de la explosión.
+    const progress = position < start ? .62 * Math.pow(position / start, .7)
       : position < peak ? .62 + .13 * (position - start) / (peak - start)
       : position < end ? .75 + .25 * (position - peak) / (end - peak) : 1;
     fotogramaActual = reducedMotion.matches ? 1 : Math.min(totalFotogramas, 1 + Math.round(progress * (totalFotogramas - 1)));
